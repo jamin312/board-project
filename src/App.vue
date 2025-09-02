@@ -1,7 +1,7 @@
 <template>
   <div class="container">
     <h3>초간단 게시판</h3>
-    <p v-if="!uid.id">로그인 후 이용 가능.</p>
+    <p v-if="!this.$store.state.logId">로그인 후 이용 가능.</p>
     <div v-else>
       <PostForm @add-post="addPost">
         <template v-slot:header>
@@ -38,19 +38,18 @@ export default {
   data() {
     return {
       // user: "", // 문자열 => 정적
-      uid: {
-        id: "",
-        name: "",
-      }, // 객체 => 반응형 처럼
-      posts: [
-        // {
-        //   id: 1,
-        //   title: "글등록연습",
-        //   content: "잘 등록됩니다.",
-        //   date: new Date().toLocaleDateString(),
-        // },
-      ],
+      // uid: {
+      //   id: "",
+      //   name: "",
+      // }, // 객체 => 반응형 처럼 // provide 방식
+      // posts: [],
     };
+  },
+  computed: {
+    // 계산된 속성
+    posts() {
+      return this.$store.getters.getBoardList;
+    },
   },
   methods: {
     addPost(payload) {
@@ -86,8 +85,9 @@ export default {
           console.log("email:", email);
           alert("로그인 성공");
           // this.user = { id: email, name: nickname }; // 참조 자체를 새로운 값
-          this.uid.id = email;
-          this.uid.name = nickname;
+          // this.uid.id = email; // provide 방식
+          // this.uid.name = nickname; // provide 방식
+          this.$store.commit("setId", email); // vuex 방식
         },
         fail: (error) => {
           console.log(error);
@@ -101,6 +101,9 @@ export default {
       // provide()로 넘긴 값이 기본적으로 반응형이 아님.
       uid: this.uid,
     };
+  },
+  mounted() {
+    console.log(this.$store.state.boardList);
   },
 };
 </script>

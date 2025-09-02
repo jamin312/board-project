@@ -3,7 +3,7 @@
     <h3 class="post-title">{{ post.title }}</h3>
     <p class="post-content">{{ post.content }}</p>
     <div class="post-meta">
-      <span class="post-author">작성자 : {{ uid.id }}</span>
+      <span class="post-author">작성자 : {{ post.writer }}</span>
       <span class="post-date">작성일 : {{ post.date }}</span>
     </div>
   </div>

@@ -27,13 +27,34 @@ export default {
       content: "",
     };
   },
+  computed: {
+    boardNo() {
+      return this.$store.getters.getBoardNo;
+    },
+    logId() {
+      return this.$store.getters.getLogId;
+    },
+  },
   methods: {
     handleSubmit() {
       let post = {
+        id: this.boardNo,
         title: this.title,
         content: this.content,
+        date: new Date().toLocaleDateString("ko-KR", {
+          year: "numeric",
+          month: "2-digit",
+          day: "2-digit",
+          hour: "2-digit",
+          minute: "2-digit",
+          second: "2-digit",
+        }),
+        writer: this.logId,
       };
-      this.$emit("add-post", post);
+      // this.$emit("add-post", post);
+      // this.$store.commit("mutation이름", 데이터);
+      // this.$store.commit("addBoard", post); // mutations 정의된 함수
+      this.$store.dispatch("saveBoard", post); // actions 정의된 함수
       // 입력 필드 초기화
       this.title = "";
       this.content = "";
